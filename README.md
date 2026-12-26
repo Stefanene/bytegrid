@@ -1,5 +1,12 @@
 # bytegrid
 
+A high-performance data storage and management library for Python. 
+
+## About
+
+`bytegrid` leverages performant C++ code to safely manage and perform optimized operation on large amounts of data.
+
+
 ## Usage
 
 Create and activate the Python virtual environment:
