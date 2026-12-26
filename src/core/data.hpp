@@ -1,7 +1,7 @@
 #include <cstdint>
 #include <cstring>
 
-//supported numerical data types
+// supported numerical data types
 enum class DType : uint8_t {
     UNKNOWN = 0,
     FLOAT32 = 1,
@@ -11,7 +11,7 @@ enum class DType : uint8_t {
     UINT8   = 5
 };
 
-//helper for byte size of a DType
+// helper for byte size of a DType
 inline size_t dtypeSize(DType dt) {
     switch (dt){
         case DType::FLOAT32: return 4;
@@ -23,7 +23,8 @@ inline size_t dtypeSize(DType dt) {
     }
 }
 
-// 1. File Header (64 bytes)
+
+// 1. file header (64 bytes)
 struct alignas(64) FileHeader {
     char magic[8] = {'B', 'Y', 'T', 'E', 'G', 'R', 'I', 'D'};
     uint32_t version = 1;
@@ -32,7 +33,7 @@ struct alignas(64) FileHeader {
     char reserved[40] = {0};
 };
 
-//2. Metadata for a single N-dim array (128 bytes)
+// 2. metadata for a single N-dim array (128 bytes)
 struct alignas(64) ArrayMeta {
     char name[48] = {0};            // identifier
     DType dtype = DType::UNKNOWN;
