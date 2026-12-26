@@ -1,0 +1,8 @@
+[build-system]
+requires = ["setuptools>=80", "pybind11>=3.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bytegrid"
+version = "0.1.0"
+requires-python = ">=3.14"
