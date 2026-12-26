@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.20)
+project(bytegrid VERSION 0.1.0 LANGUAGES C CXX)
+
+option(BYTEGRID_PYTHON "Build the Python module" ON)
+
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(CMAKE_CXX_FLAGS_RELEASE "-O3 -DNDEBUG")
+set(CMAKE_C_FLAGS_RELEASE "-O3 -DNDEBUG")
+
+add_library(bytegrid_core STATIC src/core/file.cpp)
+target_include_directories(bytegrid_core PUBLIC src/core)
+target_compile_options(bytegrid_core PRIVATE -Wall -Wextra)
+# target_link_libraries(bytegrid_core PRIVATE bytegrid_deps PUBLIC Threads::Threads)
+set_target_properties(bytegrid_core PROPERTIES CXX_VISIBILITY_PRESET hidden)
+
+if(BYTEGRID_PYTHON)
+  find_package(Python 3.10 REQUIRED COMPONENTS Interpreter Development.Module)
+  execute_process(COMMAND ${Python_EXECUTABLE} -m nanobind --cmake_dir
+    OUTPUT_STRIP_TRAILING_WHITESPACE OUTPUT_VARIABLE nanobind_ROOT)
+  find_package(nanobind CONFIG REQUIRED)
+  nanobind_add_module(_core NB_STATIC src/bindings.cpp)
+  target_link_libraries(_core PRIVATE bytegrid_core)
+  install(TARGETS _core LIBRARY DESTINATION bytegrid)
+endif()
